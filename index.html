@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>pilih yang jujur yaa</title>
+  <style>
+    body {
+      background-color: skyblue;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      padding-top: 80px;
+      overflow: hidden;
+    }
+    h1 {
+      color: white;
+      font-size: 2em;
+      margin-bottom: 50px;
+    }
+    .btn {
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 20px;
+    }
+    #iyaBtn {
+      background-color: white;
+      color: skyblue;
+    }
+    #tidakBtn {
+      background-color: white;
+      color: red;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="pertanyaan">Eh <span id="namaMala"></span>, kamu seneng ga sih kalo aku bikin gini buat kamu? 😋</h1>
+  <button class="btn" id="iyaBtn" onclick="jawabIya()">iyaaaaaa banget</button>
+  <button class="btn" id="tidakBtn" onmouseover="ngindar()">engga 😒</button>
+
+  <script>
+    const nama = localStorage.getItem("namaMala") || "kamu";
+    document.getElementById("namaMala").textContent = nama;
+
+    <audio id="bgMusic" autoplay loop>
+    <source src="taylor swift - mine (taylor's version) (sped up)  accelo-sound.mp3" type="audio/mp3">
+  </audio>
+
+    function ngindar() {
+      const btn = document.getElementById("tidakBtn");
+      const x = Math.floor(Math.random() * (window.innerWidth - 100));
+      const y = Math.floor(Math.random() * (window.innerHeight - 100));
+      btn.style.left = x + "px";
+      btn.style.top = y + "px";
+    }
+
+    function jawabIya() {
+      const music = document.getElementById("bgMusic");
+      music.play(); // memastikan musik tetap hidup di page awal
+      window.location.href = "page2.html";
+    }
+  </script>
+</body>
+</html>

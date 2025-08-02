@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ucapan Buat Kamu</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+      font-family: 'Fira Code', monospace;
+      text-align: center;
+      padding: 80px 20px;
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 40px;
+    }
+
+    #typing {
+      font-size: 1.3em;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
+    .btn-next {
+      margin-top: 50px;
+      padding: 15px 30px;
+      background-color: white;
+      color: #ee9ca7;
+      font-weight: bold;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Spesial buat kamu, <span id="namaMala"></span> 🌸</h1>
+  <div id="typing"></div>
+
+  <button class="btn-next" onclick="window.location.href='page3.html'">Lanjut yuk ✨</button>
+
+  <script>
+    const nama = localStorage.getItem("namaMala") || "kamu";
+    document.getElementById("namaMala").textContent = nama;
+
+    const teks = `selamat gf day, ${nama}, (eh tapi ini cuma temenan yaaa, jangan salah paham 😏)
+bukan nembak, bukan modus, cuma sedikit pengakuan kecil.\n
+bahwa kamu adalah salah satu cewe yg cukup beruntung karena hari ini, di tanggal yg katanya spesial ini, kamu masuk ke pikiranku walupun ga semua orang bisa sampai segitunya sii hehehe
+sebenernya aku bukan tipe yg ikut2 an hari kayak gini, tapi ya… untukmu, bolehlah agak keluar jalur dikit, gapapa kan?.\n
+kamu itu… anehhhh, bisa cape tapi masih sempet bercanda, bisa sok cuek tapi keliatan sayang sama banyak hal, bisa bilang “aku biasa aja kok” tapi tetep keliatan bikin beda,
+dan anehnya lagi, kamu bikin aku nyaman ngobrol padahal aku paling susah akrab sama orang (sumpah ga boong)
+tapi yaaa, jangan gr dulu, ini hanya godaan, dan kamu harus digodain, ini cuma sedikit pengakuan…dari orang yang (ga tau kenapa) tetep nyimpen tempat buat kamu di sela2 hari2 nya..\n
+Jadi… selamat yaaa
+hari ini bukan cuma girlfriend day biasa, tapi juga hari di mana seorang cowo sok dingin yang biasanya gak sok manis juga pengen ngucapin sesuatu yang (maybe) gak akan dia ulang lagi.
+kalau suatu saat kamu ngerasa cape, bingung, atau sekadar pengen ketawa2… ya kamu tau harus ke siapa (asal jangan pas aku lagi makan mie ayam, itu doang batasnya).\n
+semoga kamu tetap dapat seseorang yang bisa liat kamu sebagaimana kamu pengen dilihat dan sebagaimana kamu pengen di treat.
+tapi kalau nanti kamu nyari yang agak ngeselin, tengil, tapi tulus dan gak drama, ya… coba tebak sendiri siapa.
+Congratss 1 gf day, mal
+kamu layak dapet ucapan ini, meskipun katanya kamu bukan “gf ku (karena ya memang bukan hehe)”, tapi kamu tetap “a girl worth celebrating.”.`;
+
+    let i = 0;
+    const speed = 45;
+
+    function typeEffect() {
+      if (i < teks.length) {
+        document.getElementById("typing").innerHTML += teks.charAt(i);
+        i++;
+        setTimeout(typeEffect, speed);
+      }
+    }
+
+    window.onload = typeEffect;
+  </script>
+
+</body>
+</html>
